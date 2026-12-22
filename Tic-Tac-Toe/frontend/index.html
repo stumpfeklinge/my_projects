@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Крестики-нолики</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <h1>Крестики-нолики</h1>
+
+    <section class="table" aria-label="Партия">
+      <div class="game-status">
+        <span id="turn-mark" class="turn-mark" aria-hidden="true"></span>
+        <p id="status" role="status">Загружаем партию…</p>
+      </div>
+
+      <div id="board" class="board" role="group" aria-label="Игровое поле"></div>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <button id="new-game" class="new-game" type="button">Новая партия</button>
+    </section>
+  </main>
+</body>
+</html>

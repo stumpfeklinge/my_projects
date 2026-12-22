@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #242720;
+  background: #f5f1e8;
+  --x: #204d3c;
+  --o: #9c3d2c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 280px;
+  margin: 0;
+  padding: clamp(32px, 8vh, 96px) 20px 32px;
+}
+
+.game {
+  width: min(100%, 440px);
+  margin-inline: auto;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 8vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+
+.table {
+  padding: clamp(16px, 5vw, 28px);
+  border: 1px solid #dcd5c7;
+  border-radius: 22px;
+  background: #fffdf7;
+  box-shadow: 0 8px 26px #493b2110;
+}
+
+.game-status {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-weight: 650;
+}
+
+.game-status p { margin: 0; }
+
+.turn-mark {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ede8dd;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.turn-mark:empty { display: none; }
+.mark-x { color: var(--x); }
+.mark-o { color: var(--o); }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+button { font: inherit; }
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #e6dfd0;
+  border-radius: 13px;
+  background: #f5f0e5;
+  cursor: pointer;
+  font-size: clamp(2rem, 12vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.cell[aria-disabled="true"] { cursor: default; }
+.cell:not([aria-disabled="true"]):hover { background: #ebe4d6; }
+.cell.winning { background: #dceadc; border-color: #9ab6a0; }
+.cell.winning.mark-o { background: #f4ded4; border-color: #dba191; }
+
+.new-game {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 20px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: #234537;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.new-game:hover:not(:disabled) { background: #163327; }
+.new-game:disabled { opacity: .65; cursor: wait; }
+button:focus-visible { outline: 3px solid #906224; outline-offset: 3px; }
+.error { margin: 14px 0 0; color: var(--o); }

@@ -1,0 +1,36 @@
+# Секреты и переменные окружения
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Операционные системы (macOS, Windows, Linux)
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+
+# Редакторы и IDE (VS Code, JetBrains, Vim)
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Логи и временные файлы
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+tmp/
+temp/
+
+# Зависимости и сборки (Node.js / Python / Общее)
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+.cache/
